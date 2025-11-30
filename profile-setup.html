@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microswab – Profile Setup</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #3b2bc3, #6b1bbd); /* Professional deep purple */
+      min-height: 100vh;
+      color: #fff;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+      padding: 1.7rem;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2rem;
+      text-align: center;
+      color: #fff;
+      margin-bottom: 1.2rem;
+    }
+
+    /* Steps */
+    .step { display: none; }
+    .step.active { display: block; animation: fadeIn .4s ease; }
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+    /* Profile Image */
+    .profile-wrapper {
+      margin: 20px auto;
+      width: 130px;
+      height: 130px;
+      position: relative;
+    }
+
+    .profile-picture {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      cursor: pointer;
+      border: 3px solid rgba(255,255,255,0.6);
+    }
+
+    .profile-picture img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .camera-icon {
+      position: absolute;
+      bottom: -10px;
+      right: -10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffcc00;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 3px solid #fff;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+    }
+
+    .camera-icon svg { width: 22px; height: 22px; fill: #000; }
+
+    input[type="file"] { display: none; }
+
+    /* Inputs */
+    .input-group {
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .input-group label {
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .input-group input,
+    .input-group textarea {
+      padding: 0.9rem;
+      background: rgba(255,255,255,0.18);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    textarea { resize: none; }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      margin-top: 1.2rem;
+      padding: 1rem;
+      background: #ffcc00;
+      color: #111;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .3s ease;
+      font-size: 1rem;
+    }
+    .btn:hover { background: #ffd84d; }
+
+    /* Search skill UI */
+    .suggestions {
+      background: rgba(255,255,255,0.12);
+      margin-top: 8px;
+      padding: 8px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .suggestion-item {
+      padding: 8px;
+      margin-bottom: 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .suggestion-item:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    .selected-tags {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      background: #ffcc00;
+      color: #000;
+      border-radius: 30px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      gap: 8px;
+    }
+
+    .tag span {
+      cursor: pointer;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Create Your Profile 🎉</h1>
+
+    <!-- STEP 1 -->
+    <div class="step active" id="step1">
+
+      <div class="profile-wrapper">
+        <label for="profileUpload" class="profile-picture" id="profilePreview">
+          <svg viewBox="0 0 24 24" width="70" height="70" fill="#fff">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c0-4 8-4 8-4s8 0 8 4v1H4v-1z"></path>
+          </svg>
+        </label>
+
+        <input type="file" id="profileUpload" accept="image/*">
+
+        <div class="camera-icon" onclick="document.getElementById('profileUpload').click()">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm9-11h-3.17l-1.83-2H8l-1.83 2H3
+              c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 
+              2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>First Name</label>
+        <input id="firstName" type="text" placeholder="Enter your first name">
+      </div>
+
+      <div class="input-group">
+        <label>Second Name</label>
+        <input id="secondName" type="text" placeholder="Enter your second name">
+      </div>
+
+      <div class="input-group">
+        <label>Bio</label>
+        <textarea id="bio" rows="3" placeholder="Tell us about yourself..."></textarea>
+      </div>
+
+      <button class="btn" onclick="nextStep()">Next</button>
+    </div>
+
+
+    <!-- STEP 2 -->
+    <div class="step" id="step2">
+
+      <!-- Teach -->
+      <div class="input-group">
+        <label>Skills You Want to Teach</label>
+        <input id="teachSearch" type="text" placeholder="Search a skill...">
+        <div id="teachSuggestions" class="suggestions"></div>
+        <div id="teachSelected" class="selected-tags"></div>
+      </div>
+
+      <!-- Learn -->
+      <div class="input-group">
+        <label>Skills You Want to Learn</label>
+        <input id="learnSearch" type="text" placeholder="Search a skill...">
+        <div id="learnSuggestions" class="suggestions"></div>
+        <div id="learnSelected" class="selected-tags"></div>
+      </div>
+
+      <button class="btn" onclick="saveProfile()">Done</button>
+    </div>
+  </div>
+
+
+  <!-- FIREBASE + LOGIC -->
+  <script type="module">
+
+    /* ------------------ FIREBASE CONFIG ------------------ */
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js";
+    import { 
+      getFirestore, collection, query, orderBy, startAt, endAt, getDocs, setDoc, doc 
+    } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
+    import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js";
+
+    const app = initializeApp({
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    });
+
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    /* ------------------ UI STEP LOGIC ------------------ */
+    window.nextStep = () => {
+      document.getElementById("step1").classList.remove("active");
+      document.getElementById("step2").classList.add("active");
+    };
+
+    /* ------------------ IMAGE PREVIEW ------------------ */
+    const upload = document.getElementById("profileUpload");
+    const preview = document.getElementById("profilePreview");
+
+    upload.addEventListener("change", () => {
+      const file = upload.files[0];
+      if (file) {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        preview.innerHTML = "";
+        preview.appendChild(img);
+      }
+    });
+
+    /* ------------------ SKILL SEARCH SYSTEM ------------------ */
+    async function searchSkills(text) {
+      if (!text.trim()) return [];
+
+      const q = query(
+        collection(db, "skills"),
+        orderBy("name"),
+        startAt(text),
+        endAt(text + "\uf8ff")
+      );
+
+      const snap = await getDocs(q);
+      return snap.docs.map(d => d.data().name);
+    }
+
+    function renderSuggestions(box, skills, onSelect) {
+      box.innerHTML = "";
+      if (skills.length === 0) {
+        box.style.display = "none";
+        return;
+      }
+      box.style.display = "block";
+
+      skills.forEach(skill => {
+        const item = document.createElement("div");
+        item.className = "suggestion-item";
+        item.textContent = skill;
+        item.onclick = () => onSelect(skill);
+        box.appendChild(item);
+      });
+    }
+
+    function renderTags(container, list, removeFunc) {
+      container.innerHTML = "";
+      list.forEach(skill => {
+        const tag = document.createElement("div");
+        tag.className = "tag";
+        tag.innerHTML = `${skill} <span data-skill="${skill}">×</span>`;
+        tag.querySelector("span").onclick = () => removeFunc(skill);
+        container.appendChild(tag);
+      });
+    }
+
+    /* Teach skills */
+    let teachSelected = [];
+    teachSearch.oninput = async () => {
+      const text = teachSearch.value.trim();
+      const skills = await searchSkills(text);
+      renderSuggestions(teachSuggestions, skills, skill => {
+        if (!teachSelected.includes(skill)) {
+          teachSelected.push(skill);
+          renderTags(teachSelected, teachSelected, removeTeach);
+        }
+        teachSearch.value = "";
+        teachSuggestions.style.display = "none";
+      });
+    };
+    function removeTeach(skill) {
+      teachSelected = teachSelected.filter(s => s !== skill);
+      renderTags(teachSelected, teachSelected, removeTeach);
+    }
+
+    /* Learn skills */
+    let learnSelected = [];
+    learnSearch.oninput = async () => {
+      const text = learnSearch.value.trim();
+      const skills = await searchSkills(text);
+      renderSuggestions(learnSuggestions, skills, skill => {
+        if (!learnSelected.includes(skill)) {
+          learnSelected.push(skill);
+          renderTags(learnSelected, learnSelected, removeLearn);
+        }
+        learnSearch.value = "";
+        learnSuggestions.style.display = "none";
+      });
+    };
+    function removeLearn(skill) {
+      learnSelected = learnSelected.filter(s => s !== skill);
+      renderTags(learnSelected, learnSelected, removeLearn);
+    }
+
+
+    /* ------------------ SAVE PROFILE ------------------ */
+    window.saveProfile = async () => {
+
+      const user = auth.currentUser;
+      if (!user) {
+        alert("Not logged in!");
+        return;
+      }
+
+      await setDoc(doc(db, "users", user.uid), {
+        firstName: firstName.value.trim(),
+        secondName: secondName.value.trim(),
+        bio: bio.value.trim(),
+        teachSkills: teachSelected,
+        learnSkills: learnSelected,
+      });
+
+      alert("Profile saved successfully!");
+    };
+
+  </script>
+
+</body>
+</html><script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js";
+  import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "microswab-92d51.firebaseapp.com",
+    projectId: "microswab-92d51",
+    storageBucket: "microswab-92d51.firebasestorage.app",
+    messagingSenderId: "575626862802",
+    appId: "1:575626862802:web:79288cf8e87b8480b40d0b",
+    measurementId: "G-TVKYXJRG4C"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+
+  let currentUserId = null;
+
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      window.location.href = "index.html"; // not logged in
+    } else {
+      currentUserId = user.uid;  
+    }
+  });
+
+  async function saveProfile() {
+    const first = document.getElementById("firstName").value;
+    const last = document.getElementById("lastName").value;
+    const age = document.getElementById("age").value;
+    const bio = document.getElementById("bio").value;
+
+    await setDoc(doc(db, "users", currentUserId), {
+      firstName: first,
+      lastName: last,
+      age: age,
+      bio: bio,
+      createdAt: new Date()
+    });
+
+    window.location.href = "homepage.html";
+  }
+
+  document.getElementById("finishBtn").addEventListener("click", saveProfile);
+</script><script type="module">
+  import { auth } from "./firebase.js";
+  import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js";
+
+  // Check if logged in
+  onAuthStateChanged(auth, user => {
+    if (!user) {
+      window.location.href = "index.html"; // Not logged in → go back
+    }
+  });
+
+  // After user saves profile
+  document.getElementById("saveProfile").addEventListener("click", () => {
+    // save profile to Firestore later
+    window.location.href = "home.html"; 
+  });
+</script>

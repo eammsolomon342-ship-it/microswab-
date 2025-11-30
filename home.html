@@ -1,0 +1,17 @@
+<script type="module">
+  import { auth } from "./firebase.js";
+  import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js";
+
+  // Check if logged in
+  onAuthStateChanged(auth, user => {
+    if (!user) {
+      window.location.href = "index.html"; // Not logged in → go back
+    }
+  });
+
+  // After user saves profile
+  document.getElementById("saveProfile").addEventListener("click", () => {
+    // save profile to Firestore later
+    window.location.href = "home.html"; 
+  });
+</script>
