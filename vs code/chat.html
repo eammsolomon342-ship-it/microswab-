@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microswab Chat — AI Ready</title>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0b0b0b; --panel:#0f0f0f; --muted:#9aa0a6; --accent:#00a0ff;
+    --bubble-in:#1b1b1b; --bubble-out:linear-gradient(90deg,#0095f6,#006fd6);
+  }
+  html,body{height:100%;margin:0;background:var(--bg);color:#fff;font-family:Inter,system-ui;display:flex;flex-direction:column}
+  .header{display:flex;gap:12px;align-items:center;padding:12px;background:linear-gradient(180deg,#0b0b0b,#0a0a0a);border-bottom:1px solid #111;position:sticky;top:0;z-index:50}
+  .header img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid #222}
+  .header .who{display:flex;flex-direction:column}
+  .header .who .name{font-weight:700;font-size:16px}
+  .header .who .status{font-size:12px;color:var(--muted)}
+  .chat-wrap{flex:1;display:flex;flex-direction:column;overflow:hidden}
+  .messages{flex:1;padding:16px;overflow:auto;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,#070707,#0b0b0b)}
+  .msg{max-width:78%;padding:10px 12px;border-radius:16px;font-size:15px;line-height:1.35;word-break:break-word;display:inline-block}
+  .msg .time{display:block;font-size:11px;color:var(--muted);margin-top:8px;text-align:right}
+  .incoming {align-self:flex-start;background:var(--bubble-in);border-top-left-radius:4px;}
+  .outgoing {align-self:flex-end;background:var(--accent);color:#fff;border-top-right-radius:4px;}
+  .input-row{display:flex;gap:10px;padding:10px;background:#070707;border-top:1px solid #111;align-items:center}
+  .input-inner{flex:1;background:#0f0f0f;border-radius:28px;padding:8px 12px;display:flex;align-items:center;gap:8px}
+  .input-inner input{flex:1;border:none;background:transparent;color:#fff;outline:none;font-size:15px;padding:8px}
+  .send-btn{width:44px;height:44px;border-radius:50%;background:var(--accent);border:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:#111;padding:8px 12px;border-radius:8px;border:1px solid #222;color:#fff}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <img id="chatAvatar" src="ai-avatar.png" alt="AI Avatar">
+  <div class="who">
+    <div class="name" id="chatName">Microswab AI</div>
+    <div class="status" id="chatStatus">Connecting…</div>
+  </div>
+</div>
+
+<div class="chat-wrap">
+  <div id="messages" class="messages"></div>
+  <div class="input-row">
+    <div class="input-inner">
+      <input id="messageInput" type="text" placeholder="Message…" autocomplete="off"/>
+    </div>
+    <button id="sendBtn" class="send-btn" title="Send">
+      <span class="material-icons">send</span>
+    </button>
+  </div>
+</div>
+
+<div id="toast" class="toast" style="display:none"></div>
+
+<script>
+const messagesEl = document.getElementById('messages');
+const messageInput = document.getElementById('messageInput');
+const sendBtn = document.getElementById('sendBtn');
+const chatStatus = document.getElementById('chatStatus');
+const toast = document.getElementById('toast');
+
+function showToast(txt, t=2500){
+  toast.textContent = txt; toast.style.display='block';
+  clearTimeout(toast._t); toast._t = setTimeout(()=> toast.style.display='none', t);
+}
+
+function addMessageToUI(msg, outgoing=false){
+  const div = document.createElement('div');
+  div.className = 'msg ' + (outgoing ? 'outgoing':'incoming');
+  div.textContent = msg;
+  const ts = new Date();
+  const timeSpan = document.createElement('span');
+  timeSpan.className='time';
+  timeSpan.textContent=ts.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  div.appendChild(timeSpan);
+  messagesEl.appendChild(div);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+async function sendToAI(message){
+  try {
+    chatStatus.textContent = 'Typing…';
+    const res = await fetch('http://localhost:3000/api/ai', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message})
+    });
+    const data = await res.json();
+    addMessageToUI(data.reply, false);
+    chatStatus.textContent='Online';
+  } catch(err){
+    console.error(err);
+    addMessageToUI("Microswab AI could not respond", false);
+    chatStatus.textContent='Offline';
+  }
+}
+
+sendBtn.addEventListener('click', async ()=>{
+  const text = messageInput.value.trim();
+  if(!text) return;
+  addMessageToUI(text,true);
+  messageInput.value='';
+  await sendToAI(text);
+});
+
+messageInput.addEventListener('keypress', e=>{
+  if(e.key==='Enter'){ e.preventDefault(); sendBtn.click(); }
+});
+
+// Show initial AI message
+addMessageToUI("Hello! I'm Microswab AI, let's start your lesson.", false);
+chatStatus.textContent='Online';
+</script>
+</body>
+</html>

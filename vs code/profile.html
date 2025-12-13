@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microswab Profile</title>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined" rel="stylesheet">
+<style>
+  body { margin:0; font-family:'Inter','Arial',sans-serif; background:#fefefe; color:#1c1c1c; padding-bottom:70px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:#fff; border-bottom:1px solid #eaeaea; position:sticky; top:0; z-index:1000; }
+  .topbar .logo { font-family:'Poppins',sans-serif; font-size:22px; font-weight:700; color:#6a0dad; }
+  .topbar .search { flex:1; margin-left:10px; display:flex; align-items:center; background:#f3f3f3; padding:4px 10px; border-radius:25px; position:relative; }
+  .topbar .search input { border:none; outline:none; background:transparent; font-size:14px; flex:1; }
+  .topbar .search span { font-size:20px; color:#888; cursor:pointer; }
+  .search-results { position:absolute; top:38px; left:0; right:0; background:#fff; border:1px solid #ddd; max-height:200px; overflow-y:auto; display:none; z-index:1001; }
+  .search-result { padding:8px 12px; border-bottom:1px solid #eee; cursor:pointer; display:flex; align-items:center; gap:10px; }
+  .search-result img { width:35px; height:35px; border-radius:50%; object-fit:cover; }
+
+  .profile-header { background:#fff; padding:14px 16px; border-bottom:1px solid #eaeaea; display:flex; flex-direction:column; }
+  .profile-top { display:flex; align-items:center; gap:16px; }
+  .avatar-container { position:relative; width:100px; height:100px; flex-shrink:0; cursor:pointer; }
+  .avatar-container img.avatar { width:100%; height:100%; border-radius:50%; object-fit:cover; border:2px solid #6a0dad; transition:transform 0.2s; }
+  .avatar-container img.avatar:hover { transform:scale(1.05); }
+  .avatar-container .add-icon { position:absolute; bottom:0; right:0; background:#6a0dad; color:#fff; font-size:16px; width:22px; height:22px; display:flex; align-items:center; justify-content:center; border-radius:50%; border:2px solid #fff; transition:transform 0.2s ease; }
+  .avatar-container:hover .add-icon { transform:scale(1.2); }
+
+  .profile-stats-inline { display:flex; gap:20px; flex:1; justify-content:flex-start; margin-left:16px; }
+  .profile-stats-inline .stat { text-align:center; }
+  .profile-stats-inline .stat .count { font-weight:700; font-size:16px; display:block; }
+  .profile-stats-inline .stat .label { font-size:12px; color:#555; display:block; }
+
+  .username { font-size:18px; font-weight:700; margin:12px 0 4px; text-align:left; }
+  .bio { font-size:13px; color:#555; margin-bottom:12px; line-height:1.4; word-break:break-word; }
+
+  .profile-buttons { display:flex; gap:8px; margin-bottom:12px; }
+  .profile-buttons button { flex:1; min-width:60px; padding:6px 8px; font-size:13px; font-weight:600; border-radius:20px; cursor:pointer; text-align:center; border:1px solid transparent; transition:all 0.2s; }
+  .follow-btn { background:#6a0dad; color:#fff; border:1px solid #6a0dad; }
+  .follow-btn.following { background:#fff; color:#6a0dad; border:1px solid #6a0dad; }
+  .follow-btn:hover { opacity:0.85; }
+  .message-btn { background:#fff; color:#6a0dad; border:1px solid #d1c4e9; box-shadow:0 1px 3px rgba(0,0,0,0.08); }
+  .message-btn:hover { background:#f7f7f7; }
+  .edit-btn { background:#6a0dad; color:#fff; border:1px solid #6a0dad; }
+  .edit-btn:hover { background:#fff; color:#6a0dad; }
+
+  .profile-dashboard { display:flex; justify-content:space-around; border-top:1px solid #eee; border-bottom:1px solid #eee; background:#fff; margin-bottom:6px; }
+  .dashboard-tab { flex:1; text-align:center; padding:6px 0; cursor:pointer; color:#888; }
+  .dashboard-tab.active { color:#6a0dad; border-bottom:3px solid #6a0dad; }
+  .dashboard-tab span { font-size:20px; }
+
+  .user-posts { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; }
+  .user-posts img { width:100%; aspect-ratio:1/1; object-fit:cover; cursor:pointer; }
+
+  .bottom-nav { position:fixed; bottom:0; width:100%; background:#fff; display:flex; justify-content:space-between; box-shadow:0 -3px 10px rgba(0,0,0,0.08); z-index:1000; }
+  .bottom-nav a { flex:1; text-decoration:none; color:#555; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4px 0; font-size:10px; }
+  .bottom-nav a span { font-size:20px; }
+  .plus-button { font-size:26px !important; color:#6a0dad; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">Microswab</div>
+  <div class="search">
+    <input type="text" id="searchInput" placeholder="Search skills...">
+    <span class="material-icons-outlined" id="searchBtn">search</span>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div id="profilePage">
+  <div class="profile-header">
+    <div class="profile-top">
+      <div class="avatar-container" onclick="fileInput.click()">
+        <img id="profilePic" class="avatar" src="default-avatar.jpg" alt="Profile Picture">
+        <span class="add-icon">➕</span>
+      </div>
+      <div class="profile-stats-inline">
+        <div class="stat"><span class="count" id="postsCount">0</span><span class="label">Posts</span></div>
+        <div class="stat"><span class="count" id="followersCount">0</span><span class="label">Followers</span></div>
+        <div class="stat"><span class="count" id="followingCount">0</span><span class="label">Following</span></div>
+      </div>
+    </div>
+    <h2 class="username" id="username">User</h2>
+    <p class="bio" id="bio">Loading bio...</p>
+    <div class="profile-buttons">
+      <button class="follow-btn" id="followBtn">Follow</button>
+      <button class="message-btn" id="messageBtn">Message</button>
+      <button class="edit-btn" onclick="window.location.href='profile-setup.html'">Edit</button>
+    </div>
+    <div class="profile-dashboard">
+      <div class="dashboard-tab active" data-tab="posts"><span class="material-icons-outlined">grid_on</span></div>
+      <div class="dashboard-tab" data-tab="videos"><span class="material-icons-outlined">smart_display</span></div>
+      <div class="dashboard-tab" data-tab="tags"><span class="material-icons-outlined">person_pin</span></div>
+    </div>
+  </div>
+
+  <div class="user-posts" id="postsGrid"></div>
+</div>
+
+<div class="bottom-nav">
+  <a href="home.html"><span class="material-icons-outlined">home</span>Home</a>
+  <a href="messages.html"><span class="material-icons-outlined">chat_bubble_outline</span>Messages</a>
+  <a href="add.html"><span class="material-icons plus-button">add</span>Add</a>
+  <a href="tokens.html"><span class="material-icons-outlined">diamond</span>Tokens</a>
+  <a href="profile.html"><span class="material-icons-outlined">person</span>Profile</a>
+</div>
+
+<input type="file" id="fileInput" accept="image/*" style="display:none;">
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, updateDoc, collection, query, where, getDocs, onSnapshot, arrayUnion, increment } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey:"AIzaSyBdF5IFp9MblVQ2GUvE2NC8TsgTpVuT7dM",
+  authDomain:"vs-code-d4d6b.firebaseapp.com",
+  projectId:"vs-code-d4d6b",
+  storageBucket:"vs-code-d4d6b.appspot.com",
+  messagingSenderId:"1012283563694",
+  appId:"1:1012283563694:web:f25cfd82e9f762f617d73f"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const profilePic = document.getElementById("profilePic");
+const fileInput = document.getElementById("fileInput");
+const usernameEl = document.getElementById("username");
+const bioEl = document.getElementById("bio");
+const postsCountEl = document.getElementById("postsCount");
+const followersCountEl = document.getElementById("followersCount");
+const followingCountEl = document.getElementById("followingCount");
+const messageBtn = document.getElementById("messageBtn");
+const followBtn = document.getElementById("followBtn");
+const postsGrid = document.getElementById("postsGrid");
+
+const searchInput = document.getElementById("searchInput");
+const searchResults = document.getElementById("searchResults");
+
+let profileUserId = "";
+const cloudName = "dcpa8046h";
+const uploadPreset = "microswab-profile";
+
+onAuthStateChanged(auth, async (user)=>{
+  if(!user) return;
+
+  const userRef = doc(db,"users",user.uid);
+  const snap = await getDoc(userRef);
+  if(!snap.exists()) return;
+  const data = snap.data();
+
+  profileUserId = snap.id;
+  const username = (data.firstName||"User")+" "+(data.secondName||"");
+  const bio = data.bio||"No bio yet.";
+  const photoURL = data.photoURL||"default-avatar.jpg";
+
+  usernameEl.textContent = username;
+  bioEl.textContent = bio;
+  profilePic.src = photoURL;
+  postsCountEl.textContent = data.posts||0;
+  followersCountEl.textContent = data.followers||0;
+  followingCountEl.textContent = data.following||0;
+
+  // Real-time posts load
+  const postsQuery = query(collection(db,"skills"), where("posterUserId","==",profileUserId));
+  onSnapshot(postsQuery, snapshot=>{
+    postsGrid.innerHTML = "";
+    snapshot.docs.forEach(doc=>{
+      const skill = doc.data();
+      const img = document.createElement("img");
+      img.src = skill.fileURL || "default-avatar.jpg";
+      postsGrid.appendChild(img);
+    });
+  });
+
+  // FOLLOW button updates Firestore
+  followBtn.addEventListener("click", async ()=>{
+    const following = followBtn.classList.toggle("following");
+    followBtn.textContent = following ? "Following" : "Follow";
+    if(following){
+      await updateDoc(userRef,{following: increment(1)});
+      await updateDoc(doc(db,"users",profileUserId),{followers: arrayUnion(user.uid)});
+    }
+  });
+
+  messageBtn.addEventListener("click", ()=>window.location.href=`chat.html?uid=${encodeURIComponent(profileUserId)}`);
+
+  fileInput.addEventListener("change", async (e)=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = e=> profilePic.src = e.target.result;
+    reader.readAsDataURL(file);
+
+    const formData = new FormData();
+    formData.append("file",file);
+    formData.append("upload_preset",uploadPreset);
+
+    try{
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/upload`,{
+        method:"POST",
+        body:formData
+      });
+      const cloudData = await res.json();
+      const newURL = cloudData.secure_url;
+      await updateDoc(userRef,{photoURL:newURL});
+      profilePic.src = newURL;
+    }catch(err){console.error(err);}
+  });
+});
+</script>
+</body>
+</html>

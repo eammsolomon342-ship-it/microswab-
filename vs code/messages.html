@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microswab - Messages</title>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined|Material+Icons" rel="stylesheet">
+<style>
+html, body {
+  margin:0; padding:0; font-family:Arial,sans-serif;
+  background:#f0f2f5; display:flex; flex-direction:column; height:100%;
+}
+#messagesPage { flex:1; overflow-y:auto; padding-bottom:70px; }
+.topbar { display:flex; justify-content:space-between; align-items:center; padding:10px 15px; background:#fff; border-bottom:1px solid #ddd; position:sticky; top:0; z-index:1000; }
+.topbar .logo { font-family:'Brush Script MT', cursive; font-size:26px; font-weight:bold; color:#6a0dad; }
+
+/* Messages list */
+.message { display:flex; align-items:center; padding:12px; background:white; margin:10px; border-radius:12px; box-shadow:0 2px 5px rgba(0,0,0,0.1); cursor:pointer; }
+.message img { width:50px; height:50px; border-radius:50%; margin-right:12px; }
+.message-content { flex:1; }
+.message-content .username { font-weight:bold; font-size:15px; color:#333; }
+.message-content .last-message { font-size:13px; color:#555; margin-top:4px; }
+
+/* Bottom Navigation */
+.bottom-nav { position: fixed; bottom: 0; width: 100%; background:white; display:flex; justify-content:space-around; align-items:center; padding:8px 0; box-shadow:0 -3px 6px rgba(0,0,0,0.1); z-index:1000; }
+.bottom-nav a { display:flex; flex-direction:column; align-items:center; text-decoration:none; color:#555; font-size:11px; flex:1; }
+.bottom-nav a span { font-size:24px; }
+.bottom-nav a:hover { color:#6a0dad; }
+.plus-button { font-size:28px !important; color:#6a0dad; }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="logo">Microswab</div></div>
+
+<div id="messagesPage">
+  <!-- Example Messages -->
+  <div class="message"><img src="https://via.placeholder.com/50" alt=""><div class="message-content"><div class="username">John Doe</div><div class="last-message">Hey, want to learn guitar?</div></div></div>
+  <div class="message"><img src="https://via.placeholder.com/50" alt=""><div class="message-content"><div class="username">Jane Smith</div><div class="last-message">Check out my new art tutorial.</div></div></div>
+</div>
+
+<div class="bottom-nav">
+  <a href="home.html"><span class="material-icons-outlined">home</span>Home</a>
+  <a href="messages.html"><span class="material-icons-outlined">chat_bubble_outline</span>Messages</a>
+  <a href="add.html"><span class="material-icons plus-button">add</span>Add</a>
+  <a href="tokens.html"><span class="material-icons-outlined">diamond</span>Tokens</a>
+  <a href="profile.html"><span class="material-icons-outlined">person</span>Profile</a>
+</div>
+
+</body>
+</html>

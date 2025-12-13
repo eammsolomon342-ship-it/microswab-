@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microswab Home</title>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined|Material+Icons" rel="stylesheet">
+<style>
+/* Basic Reset & Layout */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f2f5;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Content above bottom nav */
+#homePage {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 70px; /* Space for bottom nav */
+}
+
+/* Top Bar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.topbar .logo {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 26px;
+  font-weight: bold;
+  color: #6a0dad;
+}
+.topbar .search {
+  flex: 0 0 55%;
+  display: flex;
+  align-items: center;
+  background: #f1f1f1;
+  padding: 6px 10px;
+  border-radius: 25px;
+}
+.topbar .search input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  flex: 1;
+}
+.topbar .search span {
+  font-size: 20px;
+  color: #888;
+}
+
+/* Stories */
+.stories-container {
+  display: flex;
+  overflow-x: auto;
+  padding: 10px;
+  background: white;
+  border-bottom: 1px solid #ddd;
+}
+.story {
+  flex: 0 0 auto;
+  width: 70px;
+  margin-right: 12px;
+  text-align: center;
+  cursor: pointer;
+}
+.story img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 3px solid #6a0dad;
+  object-fit: cover;
+  margin-bottom: 5px;
+}
+.story-name {
+  font-size: 12px;
+  color: #333;
+}
+
+/* Reels */
+.reels-container {
+  display: flex;
+  overflow-x: auto;
+  padding: 12px;
+  gap: 12px;
+  scroll-behavior: smooth;
+  background: white;
+  border-bottom: 1px solid #ddd;
+  justify-content: center;
+}
+.reel {
+  flex: 0 0 auto;
+  width: 160px;
+  height: 280px;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  background: #000;
+  transition: 0.3s;
+}
+.reel:hover { transform: scale(1.05); }
+.reel img { width: 100%; height: 100%; object-fit: cover; }
+.reel .play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #fff;
+}
+.reel .reel-title {
+  position: absolute;
+  bottom: 35px;
+  left: 10px;
+  right: 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+}
+.reel .reel-profile {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  object-fit: cover;
+}
+.reel .uploader-name {
+  position: absolute;
+  top: 15px;
+  left: 50px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #fff;
+}
+.reel .views {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  font-size: 12px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Posts */
+.post-container {
+  width: 97%;
+  max-width: 700px;
+  margin: 18px auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+.post-header {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+}
+.post-header img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  margin-right: 12px;
+  border: 2px solid #6a0dad;
+}
+.username {
+  font-weight: bold;
+  flex-grow: 1;
+  font-size: 16px;
+}
+.post-header button {
+  background: #6a0dad;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.post-description {
+  padding: 12px 15px;
+  font-size: 15px;
+  color: #333;
+}
+.post-image {
+  width: 100%;
+  height: 300px;
+  background: center/cover no-repeat;
+}
+.post-actions {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0;
+  background: #f5f5f5;
+}
+.post-actions div {
+  background: #fff;
+  padding: 8px 14px;
+  border-radius: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #555;
+}
+.post-actions span.material-icons-outlined { font-size: 18px; }
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 0;
+  box-shadow: 0 -3px 6px rgba(0,0,0,0.1);
+  z-index: 1000;
+}
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #555;
+  font-size: 11px;
+  flex: 1;
+}
+.bottom-nav a span { font-size: 24px; }
+.bottom-nav a:hover { color: #6a0dad; }
+.plus-button { font-size: 28px !important; color: #6a0dad; }
+.profile-pic { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+  <div class="logo">Microswab</div>
+  <div class="search">
+    <input type="text" placeholder="Search skills...">
+    <span class="material-icons-outlined">search</span>
+  </div>
+</div>
+
+<!-- Home Content -->
+<div id="homePage">
+  <div class="stories-container" id="stories"></div>
+  <div id="top-posts"></div>
+  <div class="reels-container" id="reels"></div>
+  <div id="posts"></div>
+</div>
+
+<!-- Bottom Navigation -->
+<div class="bottom-nav">
+  <a href="home.html"><span class="material-icons-outlined">home</span>Home</a>
+  <a href="messages.html"><span class="material-icons-outlined">chat_bubble_outline</span>Messages</a>
+  <a href="add.html"><span class="material-icons plus-button">add</span>Add</a>
+  <a href="tokens.html"><span class="material-icons-outlined">diamond</span>Tokens</a>
+  <a href="profile.html"><span class="material-icons-outlined">person</span>Profile</a>
+</div>
+
+</body>
+</html>
